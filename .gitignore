@@ -5,6 +5,8 @@
 *.userprefs
 *.zip
 *.*~
+.idea/
+.claude/
 
 # Build results
 [Dd]ebug/

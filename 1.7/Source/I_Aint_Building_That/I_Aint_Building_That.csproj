@@ -1,0 +1,76 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>IAintBuildingThat</RootNamespace>
+    <AssemblyName>IAintBuildingThat</AssemblyName>
+    <AllowedReferenceRelatedFileExtensions>None</AllowedReferenceRelatedFileExtensions>
+    <LangVersion>preview</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <IncludeCopyLocalFilesOutputGroup>false</IncludeCopyLocalFilesOutputGroup>
+    <SteamModsPath>$(RIMWORLD_STEAM_MODS_PATH)</SteamModsPath>
+    <RimWorldRoot Condition="'$(RimWorldRoot)' == ''">../../../../../</RimWorldRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>../../Assemblies/</OutputPath>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <OutputPath>../../Assemblies/</OutputPath>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+      <Reference Include="Assembly-CSharp" Condition="Exists('$(RimWorldRoot)Assembly-CSharp.dll')">
+          <HintPath>$(RimWorldRoot)Assembly-CSharp.dll</HintPath>
+          <Private>False</Private>
+      </Reference>
+      <Reference Include="Waylith" Condition="Exists('$(RimWorldRoot)Waylith.dll')">
+          <HintPath>$(RimWorldRoot)Waylith.dll</HintPath>
+          <Private>False</Private>
+      </Reference>
+      <Reference Include="UnityStubs" Condition="Exists('$(RimWorldRoot)UnityStubs.dll')">
+          <HintPath>$(RimWorldRoot)UnityStubs.dll</HintPath>
+          <Private>False</Private>
+      </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="3.*-*" ExcludeAssets="runtime" />
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'@(Reference->WithMetadataValue('Identity', 'Assembly-CSharp')->Metadata('HintPath')->Exists())' == ''">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7-*"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ReleaseFiles Include="../../../1.*/**" Exclude="../../../1.*/Source/**;**/*.pdb" />
+    <AboutFiles Include="../../../About/**" Exclude="../../../About/*.png~" />
+    <CommonFiles Include="../../../Common/**" />
+    <ExtraFiles Include="../../../LoadFolders.xml;../../../LICENSE;../../../README.md;../../../CONTINUITY.md" />
+  </ItemGroup>
+  <Target Name="PostBuild" AfterTargets="Build" Condition=" '$(Configuration)' == 'Release' ">
+    <RemoveDir Condition="Exists('../../../Release')" Directories="../../../Release" />
+    <Delete Condition="Exists('../../../IAintBuildingThat.zip')" Files="../../../IAintBuildingThat.zip" />
+    <Copy SourceFiles="@(AboutFiles)" DestinationFiles="@(AboutFiles->'../../../Release/About/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(CommonFiles)" DestinationFiles="@(CommonFiles->'../../../Release/Common/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(ReleaseFiles)" DestinationFiles="@(ReleaseFiles->'../../../Release/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="false" />
+    <Copy SourceFiles="@(ExtraFiles)" DestinationFolder="../../../Release/" SkipUnchangedFiles="false" />
+    <ZipDirectory DestinationFile="../../../IAintBuildingThat.zip" SourceDirectory="../../../Release" />
+    <ItemGroup>
+      <ReleaseFolder Include="../../../Release/**" />
+      <ReleaseFolder Condition=" '$(Configuration)' == 'Debug' " Include="../../../1.*/Assemblies/*.pdb" />
+    </ItemGroup>
+    <RemoveDir Condition="Exists('$(SteamModsPath)')" Directories="$(SteamModsPath)/$(AssemblyName)" ContinueOnError="true"/>
+    <Copy Condition="Exists('$(SteamModsPath)')" SourceFiles="@(ReleaseFolder)" DestinationFiles="@(ReleaseFolder->'$(SteamModsPath)/$(AssemblyName)/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Message Condition="Exists('$(SteamModsPath)/$(AssemblyName)')" Importance="high" Text="Copied to $(SteamModsPath)/$(AssemblyName)" />
+  </Target>
+  <PropertyGroup Condition="Exists('../../../../../RimWorldWin64_Data')">
+    <StartAction>Program</StartAction>
+    <StartProgram>$(SolutionDir)../../../../RimWorldWin64.exe</StartProgram>
+  </PropertyGroup>
+</Project>
