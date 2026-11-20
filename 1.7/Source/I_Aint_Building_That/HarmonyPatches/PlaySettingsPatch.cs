@@ -22,15 +22,16 @@ public static class PlaySettingsPatch
 		[HarmonyPostfix]
 		public static void DoPlaySettingsGlobalControls_Patch(WidgetRow row)
 		{
-			Texture2D ToggleTex = IAintBuildingThat.settings.showHiddenButtons ? ToggleTexOff : ToggleTexOn;
+			bool showHidden = IAintBuildingThat.settings.showHiddenButtons;
 
-			if (row.ButtonIcon(ToggleTex, "Taggerung_IAintBuildingThat_ShowHiddenButtonsLabel".Translate()))
-			{
-				if (Event.current.button == 0)
-				{
-					IAintBuildingThat.settings.showHiddenButtons = !IAintBuildingThat.settings.showHiddenButtons;
-				}
-			}
+			// ToggleableIcon draws the icon plus a tick/cross state overlay in the upper right,
+			// matching other play-setting toggles (terrain affordance, beauty display, etc.).
+			// It handles the click and toggles the ref bool internally.
+			Texture2D ToggleTex = showHidden ? ToggleTexOff : ToggleTexOn;
+
+			row.ToggleableIcon(ref showHidden, ToggleTex, "Taggerung_IAintBuildingThat_ToggleVisibilityTooltip".Translate(), null, null);
+
+			IAintBuildingThat.settings.showHiddenButtons = showHidden;
 		}
 	}
 }

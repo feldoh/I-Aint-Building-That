@@ -10,7 +10,7 @@
 	<Taggerung_IAintBuildingThat_SettingsCategory>I Aint Building That</Taggerung_IAintBuildingThat_SettingsCategory>
 	<Taggerung_IAintBuildingThat_GeneralTabText>General</Taggerung_IAintBuildingThat_GeneralTabText>
 	<Taggerung_IAintBuildingThat_ShowHiddenButtonsLabel>Mostrar botones ocultos</Taggerung_IAintBuildingThat_ShowHiddenButtonsLabel>
-	<Taggerung_IAintBuildingThat_ShowHiddenButtonsTooltip>Cuando está activado, desactiva la ocultación de botones.</Taggerung_IAintBuildingThat_ShowHiddenButtonsTooltip>
+	<Taggerung_IAintBuildingThat_ToggleVisibilityTooltip>Alternar visibilidad de botones ocultos</Taggerung_IAintBuildingThat_ToggleVisibilityTooltip>
 	<Taggerung_IAintBuildingThat_EnableAbilityHidingLabel>Activar ocultación de habilidades</Taggerung_IAintBuildingThat_EnableAbilityHidingLabel>
 	<Taggerung_IAintBuildingThat_EnableAbilityHidingTooltip>Cuando está desactivado, la función de ocultar habilidades se apaga por completo: las habilidades ocultas vuelven a aparecer y la opción de ocultar/restaurar se elimina de los menús del clic derecho de las habilidades.</Taggerung_IAintBuildingThat_EnableAbilityHidingTooltip>
 	<Taggerung_IAintBuildingThat_ModShift>Mayús</Taggerung_IAintBuildingThat_ModShift>

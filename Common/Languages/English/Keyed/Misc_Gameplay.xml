@@ -10,7 +10,7 @@
 	<Taggerung_IAintBuildingThat_SettingsCategory>I Aint Building That</Taggerung_IAintBuildingThat_SettingsCategory>
 	<Taggerung_IAintBuildingThat_GeneralTabText>General</Taggerung_IAintBuildingThat_GeneralTabText>
 	<Taggerung_IAintBuildingThat_ShowHiddenButtonsLabel>Show Hidden Buttons</Taggerung_IAintBuildingThat_ShowHiddenButtonsLabel>
-	<Taggerung_IAintBuildingThat_ShowHiddenButtonsTooltip>When enabled disables the button hiding.</Taggerung_IAintBuildingThat_ShowHiddenButtonsTooltip>
+	<Taggerung_IAintBuildingThat_ToggleVisibilityTooltip>Toggle visibility of hidden buttons</Taggerung_IAintBuildingThat_ToggleVisibilityTooltip>
 	<Taggerung_IAintBuildingThat_EnableAbilityHidingLabel>Enable ability hiding</Taggerung_IAintBuildingThat_EnableAbilityHidingLabel>
 	<Taggerung_IAintBuildingThat_EnableAbilityHidingTooltip>When disabled, the ability hiding feature is turned off entirely: hidden abilities reappear and the hide/restore option is removed from ability right-click menus.</Taggerung_IAintBuildingThat_EnableAbilityHidingTooltip>
 	<Taggerung_IAintBuildingThat_ModShift>Shift</Taggerung_IAintBuildingThat_ModShift>

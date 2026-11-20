@@ -67,6 +67,7 @@ artifacts/
 *.pidb
 *.svclog
 *.scc
+*.deps.json
 
 # Chutzpah Test files
 _Chutzpah*
