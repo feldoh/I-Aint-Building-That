@@ -6,12 +6,10 @@
     <AssemblyName>IAintBuildingThat</AssemblyName>
     <AllowedReferenceRelatedFileExtensions>None</AllowedReferenceRelatedFileExtensions>
     <LangVersion>preview</LangVersion>
-    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <GenerateDependencyFile>false</GenerateDependencyFile>
-    <IncludeCopyLocalFilesOutputGroup>false</IncludeCopyLocalFilesOutputGroup>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <SteamModsPath>$(RIMWORLD_STEAM_MODS_PATH)</SteamModsPath>
-    <RimWorldRoot Condition="'$(RimWorldRoot)' == ''">../../../../../</RimWorldRoot>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <OutputPath>../../Assemblies/</OutputPath>
@@ -28,21 +26,21 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-      <Reference Include="Assembly-CSharp" Condition="Exists('$(RimWorldRoot)Assembly-CSharp.dll')">
-          <HintPath>$(RimWorldRoot)Assembly-CSharp.dll</HintPath>
-          <Private>False</Private>
-      </Reference>
-      <Reference Include="Waylith" Condition="Exists('$(RimWorldRoot)Waylith.dll')">
-          <HintPath>$(RimWorldRoot)Waylith.dll</HintPath>
-          <Private>False</Private>
-      </Reference>
-      <Reference Include="UnityStubs" Condition="Exists('$(RimWorldRoot)UnityStubs.dll')">
-          <HintPath>$(RimWorldRoot)UnityStubs.dll</HintPath>
-          <Private>False</Private>
-      </Reference>
-  </ItemGroup>
+        <Reference Include="Assembly-CSharp">
+        <HintPath>../../../../../Assembly-CSharp.dll</HintPath>
+        <Private>False</Private>
+    </Reference>        <Reference Include="UnityStubs">
+        <HintPath>../../../../../UnityStubs.dll</HintPath>
+        <Private>False</Private>
+    </Reference>
+        <Reference Include="Waylith">
+        <HintPath>../../../../../Waylith.dll</HintPath>
+        <Private>False</Private>
+    </Reference>
+</ItemGroup>
   <ItemGroup>
     <PackageReference Include="Lib.Harmony" Version="3.*-*" ExcludeAssets="runtime" />
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
   </ItemGroup>
   <ItemGroup Condition="'@(Reference->WithMetadataValue('Identity', 'Assembly-CSharp')->Metadata('HintPath')->Exists())' == ''">
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7-*"/>
