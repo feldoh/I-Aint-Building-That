@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Library</OutputType>
@@ -6,7 +6,7 @@
     <AssemblyName>IAintBuildingThat</AssemblyName>
     <AllowedReferenceRelatedFileExtensions>None</AllowedReferenceRelatedFileExtensions>
     <LangVersion>preview</LangVersion>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <IncludeCopyLocalFilesOutputGroup>false</IncludeCopyLocalFilesOutputGroup>
@@ -74,3 +74,4 @@
     <StartProgram>$(SolutionDir)../../../../RimWorldWin64.exe</StartProgram>
   </PropertyGroup>
 </Project>
+
